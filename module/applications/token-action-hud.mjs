@@ -200,10 +200,6 @@ export class TokenActionHud extends HandlebarsApplicationMixin(ApplicationV2) {
     this.#setInitialHudState();
     this.#addHoverEvents(this.elements);
 
-    if (!this._rootListenersAttached) {
-      this.#attachRootListeners();
-      this._rootListenersAttached = true;
-    }
     this.#setupContextMenus();
     this.#updateDragButtonVisibility();
     this.#updateDraggableState();
@@ -318,10 +314,12 @@ export class TokenActionHud extends HandlebarsApplicationMixin(ApplicationV2) {
   /* -------------------------------------------- */
 
   /**
-   * Attach root listeners.
-   * @private
+   * Attach root listeners. Called whenever the root element is created, including after the HUD was closed.
+   * @override
    */
-  #attachRootListeners() {
+  _attachFrameListeners() {
+    super._attachFrameListeners();
+
     this.element.addEventListener("contextmenu", ev => {
       const actionButton = ev.target.closest("[data-part=\"actionButton\"]");
       if (actionButton) {
